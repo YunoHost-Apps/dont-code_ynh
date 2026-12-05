@@ -36,9 +36,7 @@ domain="$new_domain"
 path="$new_path"
 ynh_config_add --template=".env" --destination="$install_dir/.env"
 
-# Re-render dashboard and host runtime configuration
-render_dashboard_config
-render_host_config
+# Make sure the href expected by Angular is correct
 patch_web_base_href
 
 #=================================================

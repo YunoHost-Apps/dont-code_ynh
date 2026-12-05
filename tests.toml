@@ -9,6 +9,45 @@ test_format = 1.0
     args.mistral_key = "NONE"
 
     # -------------------------------
+    # Curl tests to validate that the app works
+    # -------------------------------
+    # package_check runs these after each install/backup-restore/change-url/
+    # upgrade scenario. They check the static dashboard and both Java services
+    # (through their nginx proxies), so a broken service or MongoDB setup is
+    # reported by the YunoHost CI.
+
+    [default.curl_tests]
+
+    # Dashboard served by nginx from data_dir/web/dashboard.
+    dashboard.expect_title = "Dashboard"
+    dashboard.auto_test_assets = true
+
+    # Project service: lists the projects collection as a JSON array.
+    project_api.path = "/api/project"
+    project_api.expect_return_code = 200
+    project_api.expect_content = "^\\["
+
+    # Data service: lists the entities of the "test" collection as a JSON array.
+    data_api.path = "/api/data/test"
+    data_api.expect_return_code = 200
+    data_api.expect_content = "^\\["
+
+    # Module-federation plugin: the dashboard fetches this remote entry to load
+    # the plugin, so a missing or invalid file means the plugin cannot work.
+    plugin_remote.path = "/apps/intl-plugin/remoteEntry.json"
+    plugin_remote.expect_return_code = 200
+    plugin_remote.expect_content = '"name":\s*"intl-plugin"'
+
+    # Module-federation host application and its remote entry.
+    host_app.path = "/apps/host/"
+    host_app.expect_title = "Xt-Host"
+    host_app.auto_test_assets = true
+
+    host_remote.path = "/apps/host/remoteEntry.json"
+    host_remote.expect_return_code = 200
+    host_remote.expect_content = '"name":\s*"xt-host"'
+
+    # -------------------------------
     # Commits to test upgrade from
     # -------------------------------
 
