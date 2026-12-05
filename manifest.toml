@@ -63,8 +63,8 @@ ram.runtime = "1500M"
 
 [resources]
     [resources.sources.main]
-    url = "https://github.com/dont-code/dont-code/releases/download/v1.5.1-next.2/dont-code-1.5.1-next.2.tar.gz"
-    sha256 = "a09f04895b0e02499e7909cbd4c1c57d836eaf30926cf5aacc44ec51ab1b13b4"
+    url = "https://github.com/dont-code/dont-code/releases/download/v1.5.1-next.3/dont-code-1.5.1-next.3.tar.gz"
+    sha256 = "a2c1f4fbaccefd1cabb2f63a282d28c563c95b990c92a93ead7374e6de32eb6e"
     in_subdir = true
     autoupdate.strategy = "latest_github_release"
     autoupdate.asset = "dont-code-.*\\.tar\\.gz"

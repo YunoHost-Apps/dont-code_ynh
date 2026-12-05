@@ -22,6 +22,14 @@ test_format = 1.0
     dashboard.expect_title = "Dashboard"
     dashboard.auto_test_assets = true
 
+    # Services status page served through the hardened alias below.
+    status_page.path = "/test/"
+    status_page.expect_content = "Dont-code services status page"
+
+    # The no-trailing-slash form must redirect to the canonical page.
+    status_page_no_slash.path = "/test"
+    status_page_no_slash.expect_content = "Dont-code services status page"
+
     # Project service: lists the projects collection as a JSON array.
     project_api.path = "/api/project"
     project_api.expect_return_code = 200
