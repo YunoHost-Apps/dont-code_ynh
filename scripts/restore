@@ -42,7 +42,10 @@ if [ -n "${public_key:-}" ]; then
     chmod 700 "$install_dir/.ssh"
     chmod 600 "$install_dir/.ssh/authorized_keys"
 
+    _add_app_to_ssh_group
     _install_restart_script_and_sudoers
+else
+    _remove_app_from_ssh_group
 fi
 
 #=================================================

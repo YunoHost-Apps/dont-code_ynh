@@ -108,10 +108,29 @@ _remove_restart_script_and_sudoers() {
     fi
 }
 
+_add_app_to_ssh_group() {
+    # YunoHost only allows members of ssh.app to open an SSH session. The app
+    # system user needs that group when a deployment key is configured.
+    if ! getent group ssh.app >/dev/null 2>&1; then
+        ynh_print_warn --message="ssh.app group does not exist; skipping SSH group membership."
+        return 0
+    fi
+    if ! id -nG "$app" 2>/dev/null | tr ' ' '\n' | grep -qx 'ssh.app'; then
+        usermod -a -G ssh.app "$app"
+    fi
+}
+
+_remove_app_from_ssh_group() {
+    if getent group ssh.app >/dev/null 2>&1 &&
+       id -nG "$app" 2>/dev/null | tr ' ' '\n' | grep -qx 'ssh.app'; then
+        gpasswd -d "$app" ssh.app >/dev/null
+    fi
+}
+
 _configure_ssh_access() {
-    # Keep authorized_keys and the restart helpers in sync with the public_key
-    # setting. Used at install/upgrade time and by scripts/config when the SSH
-    # key is changed from the YunoHost config panel.
+    # Keep authorized_keys, ssh.app membership and the restart helpers in sync
+    # with the public_key setting. Used at install/upgrade time and by
+    # scripts/config when the SSH key is changed from the config panel.
     local ssh_dir="$install_dir/.ssh"
     local authorized_keys="$ssh_dir/authorized_keys"
 
@@ -124,9 +143,11 @@ _configure_ssh_access() {
         ynh_store_file_checksum "$authorized_keys"
         chown -R "$app:$app" "$ssh_dir"
         chmod 700 "$ssh_dir"
+        _add_app_to_ssh_group
         _install_restart_script_and_sudoers
     else
         ynh_safe_rm "$authorized_keys"
+        _remove_app_from_ssh_group
         _remove_restart_script_and_sudoers
     fi
 }
