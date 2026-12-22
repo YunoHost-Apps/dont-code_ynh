@@ -108,7 +108,9 @@ fi
 #=================================================
 ynh_script_progression "Upgrading source files..."
 
-ynh_setup_source --dest_dir="$install_dir" --full_replace --keep ".ssh/authorized_keys restart-services.sh"
+# Keep the replaceable AI system prompt across upgrades when an administrator
+# has customized it; a missing file is installed from the new bundle.
+ynh_setup_source --dest_dir="$install_dir" --full_replace --keep ".ssh/authorized_keys restart-services.sh ai-app-manager.md"
 
 #=================================================
 # CONFIGURE DATA STORAGE
