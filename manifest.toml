@@ -7,7 +7,7 @@ name = "Dont-code"
 description.en = "Low-code/no-code platform with dashboard, project/data services and plugin host"
 description.fr = "Plateforme low-code/no-code avec tableau de bord, services projet/données et hôte de plugins"
 
-version = "1.5.2~ynh2"
+version = "1.5.3~ynh1"
 
 maintainers = ["Dont-code Team"]
 
@@ -63,8 +63,8 @@ ram.runtime = "1500M"
 
 [resources]
     [resources.sources.main]
-    url = "https://github.com/dont-code/dont-code/releases/download/v1.5.2/dont-code-1.5.2.tar.gz"
-    sha256 = "ddd1d5265b2ff93db996d087027e7205ad3a3ae1156d698dd5995513d93a435e"
+    url = "https://github.com/dont-code/dont-code/releases/download/v1.5.3-next/dont-code-1.5.3-next.tar.gz"
+    sha256 = "b79864543735120841b8218838bd9a368f79f22f7ef4d81f5589dbc325388718"
     in_subdir = true
     autoupdate.strategy = "latest_github_release"
     autoupdate.asset = "dont-code-.*\\.tar\\.gz"
