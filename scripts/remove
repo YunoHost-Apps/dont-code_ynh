@@ -28,6 +28,7 @@ for db_name in "${MONGO_DB_LIST[@]}"; do
 done
 
 _remove_restart_script_and_sudoers
+_remove_app_from_ssh_group
 
 #=================================================
 # END OF SCRIPT
